@@ -1,0 +1,43 @@
+// Exemple de données (peut venir d'une API ou d'un fichier)
+const questions = [
+    {
+        sujet: "Comment avancer sur le projet X ?",
+        emetteur: "Jean Dupont",
+        dateQuestion: "2025-09-15",
+        repondant: "Marie Martin",
+        reponse: "Il faut contacter le client pour valider les spécifications.",
+        dateReponse: "2025-09-16"
+    },
+    {
+        sujet: "Qui est responsable de la tâche Y ?",
+        emetteur: "Sophie Leroy",
+        dateQuestion: "2025-09-18",
+        repondant: "Pierre Durand",
+        reponse: "C'est l'équipe technique qui s'en occupe.",
+        dateReponse: "2025-09-19"
+    }
+];
+
+// Fonction pour charger les questions dans le tableau
+function chargerQuestions() {
+    const table = document.getElementById("questionsTable").getElementsByTagName("tbody")[0];
+    questions.forEach(question => {
+        const newRow = table.insertRow();
+        const cellSujet = newRow.insertCell(0);
+        const cellEmetteur = newRow.insertCell(1);
+        const cellDateQuestion = newRow.insertCell(2);
+        const cellRepondant = newRow.insertCell(3);
+        const cellReponse = newRow.insertCell(4);
+        const cellDateReponse = newRow.insertCell(5);
+
+        cellSujet.textContent = question.sujet;
+        cellEmetteur.textContent = question.emetteur;
+        cellDateQuestion.textContent = question.dateQuestion;
+        cellRepondant.textContent = question.repondant;
+        cellReponse.textContent = question.reponse;
+        cellDateReponse.textContent = question.dateReponse;
+    });
+}
+
+// Appeler la fonction au chargement de la page
+window.onload = chargerQuestions;
